@@ -88,4 +88,8 @@ public class User {
     public Instant getUpdatedAt() {
         return updatedAt;
     }
+
+    public void updateName(String name) {
+        this.name = name;
+    }
 }
