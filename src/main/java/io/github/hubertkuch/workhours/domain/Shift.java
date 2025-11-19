@@ -97,5 +97,12 @@ public class Shift {
     public Instant getUpdatedAt() {
         return updatedAt;
     }
-}
 
+    public void updateEndTime(Instant endTime) {
+        this.endTime = endTime;
+    }
+
+    public void disassociateJob() {
+        this.job = null;
+    }
+}
