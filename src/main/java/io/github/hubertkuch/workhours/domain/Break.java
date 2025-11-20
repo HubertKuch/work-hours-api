@@ -96,5 +96,8 @@ public class Break {
     public Instant getUpdatedAt() {
         return updatedAt;
     }
-}
 
+    public void updateEndTime(Instant endTime) {
+        this.endTime = endTime;
+    }
+}
