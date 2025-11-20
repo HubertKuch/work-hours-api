@@ -10,10 +10,10 @@ import java.util.Collections;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/user")
 public class UserController {
 
-    @GetMapping("/user")
+    @GetMapping
     public Map<String, Object> user(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {
             return Collections.singletonMap("name", "anonymous");

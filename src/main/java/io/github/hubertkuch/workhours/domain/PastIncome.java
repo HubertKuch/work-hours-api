@@ -1,6 +1,7 @@
 package io.github.hubertkuch.workhours.domain;
 
 import io.github.hubertkuch.workhours.domain.model.PastIncomeType;
+import io.github.hubertkuch.workhours.dto.PastIncomeUpdateDTO;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -117,6 +118,45 @@ public class PastIncome {
 
     public Instant getUpdatedAt() {
         return updatedAt;
+    }
+
+    // Setters (for update operations)
+    protected void setJob(Job job) {
+        this.job = job;
+    }
+
+    protected void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    protected void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    protected void setDescription(String description) {
+        this.description = description;
+    }
+
+    protected void setEntryType(PastIncomeType entryType) {
+        this.entryType = entryType;
+    }
+
+    public void update(PastIncomeUpdateDTO dto) {
+        if (dto.amount() != null) {
+            setAmount(dto.amount());
+        }
+
+        if (dto.date() != null) {
+            setDate(dto.date());
+        }
+
+        if (dto.description() != null) {
+            setDescription(dto.description());
+        }
+
+        if (dto.entryType() != null) {
+            setEntryType(dto.entryType());
+        }
     }
 }
 

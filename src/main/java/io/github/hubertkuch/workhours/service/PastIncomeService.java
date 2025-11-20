@@ -22,6 +22,7 @@ public class PastIncomeService {
     public PastIncome updatePastIncome(UUID id, PastIncomeUpdateDTO dto) {
         PastIncome pastIncome = pastIncomeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("PastIncome not found with id: " + id));
+
         pastIncome.update(dto);
         return pastIncome;
     }
